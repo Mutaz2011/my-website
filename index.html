@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>موقعي الشخصي</title>
+
+<style>
+*{
+  font-family: monospace;
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  background:#f2f2f2;
+  direction:rtl;
+  font-size:20px;
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 25px;
+  border-bottom:3px solid black;
+  background:#ddd;
+}
+
+.nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.nav button{
+  background:none;
+  border:none;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  padding:80px 30px;
+}
+
+.hero h1{
+  font-size:64px;
+}
+
+.hero p{
+  font-size:28px;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 20px;
+  border:3px solid black;
+  background:white;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* MODAL */
+#overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  top:50%;
+  right:50%;
+  transform:translate(50%,-50%);
+  background:white;
+  border:4px solid black;
+  padding:30px;
+  width:80%;
+  max-width:500px;
+}
+
+.modal h2{
+  font-size:36px;
+}
+
+.modal button{
+  margin-top:20px;
+  padding:10px 16px;
+  font-size:20px;
+  border:3px solid black;
+  background:#eee;
+  cursor:pointer;
+  margin-left:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="logo">◼︎</span>
+  <ul>
+    <li><button onclick="openModal('projects')">الانجازات</button></li>
+    <li><button onclick="openModal('blog')">المدونة</button></li>
+    <li><button onclick="openModal('about')">من أنا</button></li>
+    <li><button onclick="openModal('contact')">تواصل</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>مرحباً،<br>انا الصانع</h1>
+  <p>موقع شخصي من صنع السيد معتز  </p>
+  <button class="btn" onclick="openModal('projects')">شوف انجازاتي</button>
+</section>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeModal()"></div>
+
+<!-- PROJECTS -->
+<div class="modal" id="projects">
+  <h2>الانجازات</h2>
+  <p><strong>انجاز :1</strong> خليتك تطب الموقع</p>
+  <p><strong>انجاز :2</strong> ضيعت وقتك</p>
+  <button onclick="closeModal()">إغلاق</button>
+</div>
+
+<!-- BLOG -->
+<div class="modal" id="blog">
+  <h2>المدونة</h2>
+  <p>برايي انو احنه لا شيئ احنه مجرد ناس فارغه والدليل انو احنه فارغين هو انك دخلت على موقعي</p>
+  <p>2025-01-02 مقال</p>
+  <p>قريبا ....</p>
+  <button onclick="closeModal()">إغلاق</button>
+</div>
+
+<!-- ABOUT -->
+<div class="modal" id="about">
+  <h2>من أنا</h2>
+  <p>ما يخصك يا ملكوف</p>
+  <button onclick="closeModal()">إغلاق</button>
+  <button onclick="openModal('sorry')">اضغط هنا</button>
+</div>
+
+<!-- SORRY MODAL -->
+<div class="modal" id="sorry">
+  <h2></h2>
+  <p>اسف يحلو، اسمي معتز واني احبك</p>
+  <button onclick="closeModal()">إغلاق</button>
+</div>
+
+<!-- CONTACT -->
+<div class="modal" id="contact">
+  <h2>تواصل معي</h2>
+  <p>z3tr655@gmail.com</p>
+  <button onclick="closeModal()">إغلاق</button>
+</div>
+
+<script>
+function openModal(id){
+  document.getElementById('overlay').style.display='block';
+  document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function closeModal(){
+  document.getElementById('overlay').style.display='none';
+  document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+}
+</script>
+
+</body>
+</html>
